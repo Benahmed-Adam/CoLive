@@ -1,151 +1,152 @@
 # CoLive
 
-**CoLive** est une plateforme web de colocation étudiante : les propriétaires y publient leurs logements, les étudiants les recherchent, contactent l'hôte et réservent. Le projet a été réalisé en équipe dans le cadre d'une SAÉ à l'IUT de Reims.
+**CoLive** is a student flat-sharing web platform: owners list their properties, and students search for them, contact the host and book. It was built as a team for a SAÉ (a graded project) at the IUT de Reims, France.
 
-## Fonctionnalités
+## Features
 
-- **Annonces** : création, modification et suppression, photos, équipements standards ou personnalisés, localisation sur une carte.
-- **Recherche** : filtres par ville, type, dates de disponibilité, prix, surface et équipements.
-- **Réservations** : calendrier des dates déjà prises, demande acceptée ou refusée par l'hôte, annulation.
-- **Messagerie** : contacts et conversations entre utilisateurs.
-- **Notifications en temps réel** : messages, réservations, avis et favoris, via Mercure.
-- **Avis et favoris** : notes sur les logements, page d'avis par hôte, annonces favorites dans le profil.
-- **Assistant** : chatbot d'aide utilisant l'API Mistral.
-- **Administration** : validation des annonces, suppression des annonces et des avis.
+- **Listings**: create, edit and delete listings, with photos, standard or custom amenities, and a location map.
+- **Search**: filter by city, type, availability dates, price, floor area and amenities.
+- **Bookings**: calendar of dates already taken, requests accepted or rejected by the host, cancellation.
+- **Messaging**: contacts and conversations between users.
+- **Real-time notifications**: messages, bookings, reviews and likes, through Mercure.
+- **Reviews and favourites**: ratings on listings, a review page for each host, favourite listings in the profile.
+- **Assistant**: help chatbot using the Mistral API.
+- **Administration**: listing approval, listing and review removal.
 
-## Stack technique
+## Tech stack
 
-| Domaine | Technologies |
+| Area | Technologies |
 | :--- | :--- |
-| **Back-end** | PHP 8.3+, Symfony 7.3, Doctrine ORM, API Platform |
-| **Front-end** | Twig, Bootstrap 5, Stimulus, Turbo, Tom Select, Leaflet, Flatpickr |
-| **Base de données** | MySQL 8 |
-| **Temps réel** | Mercure |
-| **Tests et qualité** | Codeception, PHP-CS-Fixer |
-| **Conteneurs** | Docker, FrankenPHP |
+| **Back end** | PHP 8.3+, Symfony 7.3, Doctrine ORM, API Platform |
+| **Front end** | Twig, Bootstrap 5, Stimulus, Turbo, Tom Select, Leaflet, Flatpickr |
+| **Database** | MySQL 8 |
+| **Real time** | Mercure |
+| **Tests and code style** | Codeception, PHP-CS-Fixer |
+| **Containers** | Docker, FrankenPHP |
 
-## Structure du projet
+## Project structure
 
 ```text
-assets/             JavaScript et contrôleurs Stimulus
-config/             Configuration Symfony
-migrations/         Migrations Doctrine
-src/Controller/     Pages et actions
-src/Entity/         Modèle de données et ressources API
-src/EventListener/  Déclenchement des notifications
-src/Factory/        Génération des données de test
-src/DataFixtures/   Chargement des données de test
-templates/          Vues Twig
-tests/              Tests fonctionnels Codeception
+assets/             JavaScript and Stimulus controllers
+config/             Symfony configuration
+migrations/         Doctrine migrations
+src/Controller/     Pages and actions
+src/Entity/         Data model and API resources
+src/EventListener/  Notification triggers
+src/Factory/        Test data generation
+src/DataFixtures/   Test data loading
+templates/          Twig views
+tests/              Codeception functional tests
 ```
 
 ---
 
-## Installation du projet
+## Installation
 
-**Prérequis** : PHP 8.3 ou plus, Composer, la CLI Symfony et MySQL 8.
+**Requirements**: PHP 8.3 or later, Composer, the Symfony CLI and MySQL 8.
 
-1. **Cloner le projet** :
+1. **Clone the project**:
     ```bash
     git clone https://github.com/Benahmed-Adam/CoLive.git
     cd CoLive
     ```
-2. **Installer les dépendances PHP via Composer** :
+2. **Install the PHP dependencies with Composer**:
     ```bash
     composer install
     ```
-
-3. **Configuration des bases de données** :
-   Copiez le fichier d'environnement et modifiez la ligne DATABASE_URL avec vos accès locaux :
+3. **Create your local environment file**:
     ```bash
     cp .env .env.local
     ```
-4. **Ajout de la liaison avec la base de donnée** :
-   Dans .env.local, modifiez la ligne comme ceci
-    ````env
-   DATABASE_URL="mysql://USER:PASSWORD@127.0.0.1:3306/colive?serverVersion=8.0"
-    ````
-5. **Initialiser la base de données**
-    ````bash
-   php bin/console doctrine:database:create
-   php bin/console doctrine:migrations:migrate --no-interaction
-   ````
-6. **Charger les données de test (Fixtures)** :
-   Cette étape crée automatiquement des annonces, des avis et les comptes utilisateurs par défaut (dont l'admin).
-    ````bash
-   php bin/console doctrine:fixtures:load --no-interaction
-    ````
+4. **Configure the database connection**:
+   In `.env.local`, set `DATABASE_URL` with your local credentials:
+    ```env
+    DATABASE_URL="mysql://USER:PASSWORD@127.0.0.1:3306/colive?serverVersion=8.0"
+    ```
+5. **Initialise the database**:
+    ```bash
+    php bin/console doctrine:database:create
+    php bin/console doctrine:migrations:migrate --no-interaction
+    ```
+6. **Load the test data (fixtures)**:
+   This creates listings, reviews and the default user accounts, including the admin.
+    ```bash
+    php bin/console doctrine:fixtures:load --no-interaction
+    ```
 
-Les étapes 5 et 6 peuvent être rejouées d'un coup avec `composer db`. **Attention** : cette commande supprime puis recrée la base.
+You can run steps 5 and 6 again in one go with `composer db`. **Warning**: this command drops and recreates the database.
 
-### Variables d'environnement
+### Environment variables
 
-À définir dans `.env.local` :
+Set these in `.env.local`:
 
-| Variable | Rôle |
+| Variable | Purpose |
 | :--- | :--- |
-| `DATABASE_URL` | Connexion à MySQL |
-| `MISTRAL_API_KEY` | Clé de l'API Mistral, nécessaire au chatbot |
-| `MERCURE_URL`, `MERCURE_PUBLIC_URL`, `MERCURE_JWT_SECRET` | Hub Mercure, nécessaire aux notifications |
+| `DATABASE_URL` | MySQL connection |
+| `MISTRAL_API_KEY` | Mistral API key, required by the chatbot |
+| `MERCURE_URL`, `MERCURE_PUBLIC_URL`, `MERCURE_JWT_SECRET` | Mercure hub, required by notifications |
 
-Les valeurs Mercure par défaut sont des exemples : hors Docker, il faut lancer un hub et renseigner son adresse.
+The default Mercure values are placeholders: without Docker, you need to run a hub and set its address.
 
-### Avec Docker
+### With Docker
 
-La configuration Docker fournit l'application, MySQL et Mercure :
+The Docker setup provides the application, MySQL and Mercure:
 ```bash
 docker compose build
 docker compose up --wait
 docker compose exec php php bin/console doctrine:fixtures:load --no-interaction
 ```
-L'application est alors disponible sur https://localhost (certificat local à accepter). Les migrations sont appliquées au démarrage.
+The application is then available at https://localhost (you need to accept the local certificate). Migrations are applied at startup.
 
 ---
 
-## Identifiants de test
+## Start the server
 
-Grâce aux fixtures, vous pouvez vous connecter immédiatement avec les comptes suivants :
+Use the local Symfony server to run the application:
+```bash
+composer start
+```
+The application is then available at http://localhost:8000.
 
-| Rôle | Email | Mot de passe |
+## Test accounts
+
+The fixtures let you log in straight away with these accounts:
+
+| Role | Email | Password |
 | :--- | :--- | :--- |
-| **Administrateur** | `admin@colive.com` | `admin` |
-| **Étudiant** | `test@example.com` | `password` |
+| **Administrator** | `admin@colive.com` | `admin` |
+| **Student** | `test@example.com` | `password` |
 
-- **Accès Admin** : Le dashboard de modération est accessible sur [http://localhost:8000/admin/dashboard](http://localhost:8000/admin/dashboard).
+The moderation dashboard is available at [http://localhost:8000/admin/dashboard](http://localhost:8000/admin/dashboard).
 
 ---
 
-## Exécuter les Tests
+## Tests
 
-Le projet inclut une suite de tests fonctionnels avec **Codeception** pour garantir la sécurité et le bon fonctionnement de la modération.
+The project includes a **Codeception** functional test suite.
 
-### Préparer la base de test :
+### Prepare the test database
+
 ```bash
 php bin/console doctrine:database:create --env=test
 php bin/console doctrine:schema:create --env=test
 ```
 
-### Lancer les tests :
+### Run the tests
+
 ```bash
 php vendor/bin/codecept run
 ```
 
-`composer test:codeception` recrée la base de test puis lance la suite (sous Linux ou macOS), et `composer fix:cs` corrige le style du code.
-
-## Démarrer le serveur
-Utilisez le serveur local de Symfony pour lancer l'application :
-```bash
-composer start
-```
-- L'application est maintenant disponible sur http://localhost:8000
+`composer test:codeception` recreates the test database and then runs the suite (on Linux or macOS), and `composer fix:cs` fixes the code style.
 
 ## API
 
-API Platform expose en lecture les annonces et les avis. La documentation interactive est disponible sur `/api`.
+API Platform exposes listings and reviews as read-only resources. Interactive documentation is available at `/api`.
 
-## Équipe
+## Team
 
-- Adam Benahmed ([@Benahmed-Adam](https://github.com/Benahmed-Adam)) : notifications temps réel, équipements, filtres de recherche, protection des données personnelles
+- Adam Benahmed ([@Benahmed-Adam](https://github.com/Benahmed-Adam)): real-time notifications, amenities, search filters, personal data protection
 - Hugo Alfredo
 - Eliott Betry
 - Nathan Buffet
