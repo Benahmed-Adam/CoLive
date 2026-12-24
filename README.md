@@ -150,3 +150,7 @@ API Platform exposes listings and reviews as read-only resources. Interactive do
 - Hugo Alfredo
 - Eliott Betry
 - Nathan Buffet
+
+## License
+
+This project is released under the [MIT License](LICENSE).
